@@ -1,8 +1,8 @@
-# CODE PLAY – Stand By Me
+# DRAFT PUNK – Stand By Me
 
 **Documento UI/UX Design · AI Personal Assistant per la gestione delle email**
 
-Team CODE PLAY · Traccia 3 "Stand By Me" · Versione MVP per la demo
+Team DRAFT PUNK · Traccia 3 "Stand By Me" · Versione MVP per la demo
 
 ## 1. Sintesi del design
 
@@ -386,7 +386,7 @@ Prototipo snello (es. Next.js con API AI e dati JSON) per avere la demo funziona
 | Roadmap e costi | Schermate suddivise per priorità di sviluppo (sezione 13) |
 | Modello di business | Metriche mostrate nel Briefing (tempo risparmiato, mail gestite) a supporto del ROI |
 | Premio grafica | Palette sobria, tipografia curata, icone coerenti |
-| Premio nome squadra | Identità visiva legata al gioco di parole CODE PLAY (simbolo ▶ e ✦) |
+| Premio nome squadra | Identità visiva legata al gioco di parole DRAFT PUNK (simbolo ▶ e ✦) |
 | Premio sinergia | Un'unica storia di demo, dallo scenario del manager alla soluzione |
 
 ## 15. Prossimi passi

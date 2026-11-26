@@ -34,7 +34,7 @@
     "thresholds": { "alta": 60, "media": 35 }
   },
   "filters": {
-    "trustedDomains": ["codeplay.it", "acmebank.it", "novaenergia.it", "retailplus.it", "logitrans.it"],
+    "trustedDomains": ["draftpunk.it", "acmebank.it", "novaenergia.it", "retailplus.it", "logitrans.it"],
     "blockedDomains": ["premi-esclusivi.biz"]
   },
   "privacy": {

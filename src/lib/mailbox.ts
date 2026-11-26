@@ -93,7 +93,7 @@ function matchesDomain(domain: string, list: string[]): boolean {
   });
 }
 
-/** Dominio che contiene il nome di un dominio fidato senza esserlo (es. codeplay-security.co). */
+/** Dominio che contiene il nome di un dominio fidato senza esserlo (es. draftpunk-security.co). */
 function lookalikeOf(domain: string, trusted: string[]): string | null {
   if (!domain || matchesDomain(domain, trusted)) return null;
   for (const t of trusted) {

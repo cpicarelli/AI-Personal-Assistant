@@ -1,5 +1,5 @@
 [
-  { "id": "u1", "orgId": "o1", "name": "Marco Bianchi", "email": "marco.bianchi@codeplay.it", "role": "Project Manager" },
-  { "id": "u2", "orgId": "o1", "name": "Sara Verdi", "email": "sara.verdi@codeplay.it", "role": "Developer" },
+  { "id": "u1", "orgId": "o1", "name": "Marco Bianchi", "email": "marco.bianchi@draftpunk.it", "role": "Project Manager" },
+  { "id": "u2", "orgId": "o1", "name": "Sara Verdi", "email": "sara.verdi@draftpunk.it", "role": "Developer" },
   { "id": "u3", "orgId": "o2", "name": "Federica Neri", "email": "f.neri@lumenconsulting.it", "role": "Account Manager" }
 ]

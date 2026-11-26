@@ -101,7 +101,7 @@ export default function CalendarioPage() {
   // Google Calendar OAuth dialog
   const [showGoogleModal, setShowGoogleModal] = useState(false);
   const [googleAccountInput, setGoogleAccountInput] = useState(
-    "marco.bianchi@codeplay.it"
+    "marco.bianchi@draftpunk.it"
   );
 
   const googleConnected = Boolean(settings.googleCalendar?.connected);

@@ -1,4 +1,4 @@
 [
-  { "id": "o1", "name": "CodePlay Srl", "domain": "codeplay.it", "plan": "business", "seats": 25, "dataRegion": "eu-south-1" },
+  { "id": "o1", "name": "DraftPunk Srl", "domain": "draftpunk.it", "plan": "business", "seats": 25, "dataRegion": "eu-south-1" },
   { "id": "o2", "name": "Lumen Consulting", "domain": "lumenconsulting.it", "plan": "starter", "seats": 5, "dataRegion": "eu-south-1" }
 ]

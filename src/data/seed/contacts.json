@@ -1,15 +1,15 @@
 [
-  { "id": "c1", "userId": "u1", "name": "Marco Bianchi", "email": "marco.bianchi@codeplay.it", "type": "interno", "role": "Project Manager", "linkedUserId": "u1" },
-  { "id": "c2", "userId": "u1", "name": "Sara Verdi", "email": "sara.verdi@codeplay.it", "type": "interno", "role": "Developer", "linkedUserId": "u2" },
-  { "id": "c3", "userId": "u1", "name": "Giulia Russo", "email": "giulia.russo@codeplay.it", "type": "interno", "role": "Amministrazione" },
-  { "id": "c4", "userId": "u1", "name": "Paolo Greco", "email": "paolo.greco@codeplay.it", "type": "interno", "role": "Sales" },
+  { "id": "c1", "userId": "u1", "name": "Marco Bianchi", "email": "marco.bianchi@draftpunk.it", "type": "interno", "role": "Project Manager", "linkedUserId": "u1" },
+  { "id": "c2", "userId": "u1", "name": "Sara Verdi", "email": "sara.verdi@draftpunk.it", "type": "interno", "role": "Developer", "linkedUserId": "u2" },
+  { "id": "c3", "userId": "u1", "name": "Giulia Russo", "email": "giulia.russo@draftpunk.it", "type": "interno", "role": "Amministrazione" },
+  { "id": "c4", "userId": "u1", "name": "Paolo Greco", "email": "paolo.greco@draftpunk.it", "type": "interno", "role": "Sales" },
   { "id": "c5", "userId": "u1", "name": "Luca Ferri", "email": "l.ferri@acmebank.it", "type": "cliente", "company": "Acme Bank", "tier": "vip" },
   { "id": "c6", "userId": "u1", "name": "Elena Marino", "email": "e.marino@novaenergia.it", "type": "cliente", "company": "Nova Energia", "tier": "vip" },
   { "id": "c7", "userId": "u1", "name": "Anna Conti", "email": "anna.conti@retailplus.it", "type": "cliente", "company": "RetailPlus", "tier": "standard" },
   { "id": "c8", "userId": "u1", "name": "Davide Costa", "email": "d.costa@logitrans.it", "type": "fornitore", "company": "LogiTrans" },
-  { "id": "c9", "userId": "u1", "name": "Chiara Lombardi", "email": "chiara.lombardi@codeplay.it", "type": "interno", "role": "Customer Success" },
+  { "id": "c9", "userId": "u1", "name": "Chiara Lombardi", "email": "chiara.lombardi@draftpunk.it", "type": "interno", "role": "Customer Success" },
 
-  { "id": "c10", "userId": "u2", "name": "Marco Bianchi", "email": "marco.bianchi@codeplay.it", "type": "interno", "role": "Project Manager", "linkedUserId": "u1" },
+  { "id": "c10", "userId": "u2", "name": "Marco Bianchi", "email": "marco.bianchi@draftpunk.it", "type": "interno", "role": "Project Manager", "linkedUserId": "u1" },
   { "id": "c11", "userId": "u2", "name": "Elena Marino", "email": "e.marino@novaenergia.it", "type": "cliente", "company": "Nova Energia", "tier": "vip" },
 
   { "id": "c12", "userId": "u3", "name": "Federica Neri", "email": "f.neri@lumenconsulting.it", "type": "interno", "role": "Account Manager", "linkedUserId": "u3" },

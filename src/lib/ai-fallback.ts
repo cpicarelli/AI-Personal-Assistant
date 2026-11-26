@@ -134,7 +134,7 @@ export function generateLocalChatResponse(
     const newsletters = emails.filter((e) => e.ai.isNewsletter);
     const spam = emails.filter((e) => e.ai.isSpam);
     return {
-      reply: `Ho filtrato automaticamente **${newsletters.length} newsletter** nel Digest di fine giornata e bloccato **${spam.length} messaggi sospetti** (incluso 1 tentativo di phishing verso \`codeplay-security.co\`).`,
+      reply: `Ho filtrato automaticamente **${newsletters.length} newsletter** nel Digest di fine giornata e bloccato **${spam.length} messaggi sospetti** (incluso 1 tentativo di phishing verso \`draftpunk-security.co\`).`,
       citedEmailIds: [...newsletters, ...spam].map((e) => e.id),
       citedTaskIds: [],
     };

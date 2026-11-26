@@ -3,7 +3,7 @@
     "id": "c1",
     "userId": "u1",
     "name": "Marco Bianchi",
-    "email": "marco.bianchi@codeplay.it",
+    "email": "marco.bianchi@draftpunk.it",
     "type": "interno",
     "role": "Project Manager",
     "linkedUserId": "u1"
@@ -12,7 +12,7 @@
     "id": "c2",
     "userId": "u1",
     "name": "Sara Verdi",
-    "email": "sara.verdi@codeplay.it",
+    "email": "sara.verdi@draftpunk.it",
     "type": "interno",
     "role": "Developer",
     "linkedUserId": "u2"
@@ -21,7 +21,7 @@
     "id": "c3",
     "userId": "u1",
     "name": "Giulia Russo",
-    "email": "giulia.russo@codeplay.it",
+    "email": "giulia.russo@draftpunk.it",
     "type": "interno",
     "role": "Amministrazione"
   },
@@ -29,7 +29,7 @@
     "id": "c4",
     "userId": "u1",
     "name": "Paolo Greco",
-    "email": "paolo.greco@codeplay.it",
+    "email": "paolo.greco@draftpunk.it",
     "type": "interno",
     "role": "Sales"
   },
@@ -72,7 +72,7 @@
     "id": "c9",
     "userId": "u1",
     "name": "Chiara Lombardi",
-    "email": "chiara.lombardi@codeplay.it",
+    "email": "chiara.lombardi@draftpunk.it",
     "type": "interno",
     "role": "Customer Success"
   },
@@ -80,7 +80,7 @@
     "id": "c10",
     "userId": "u2",
     "name": "Marco Bianchi",
-    "email": "marco.bianchi@codeplay.it",
+    "email": "marco.bianchi@draftpunk.it",
     "type": "interno",
     "role": "Project Manager",
     "linkedUserId": "u1"

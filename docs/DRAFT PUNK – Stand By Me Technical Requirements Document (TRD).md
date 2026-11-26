@@ -1,6 +1,6 @@
-# CODE PLAY – Stand By Me: Technical Requirements Document (TRD)
+# DRAFT PUNK – Stand By Me: Technical Requirements Document (TRD)
 
-Team CODE PLAY · Traccia 3 «Stand By Me – AI Personal Assistant» · Versione 1.0 · 26 novembre 2026
+Team DRAFT PUNK · Traccia 3 «Stand By Me – AI Personal Assistant» · Versione 1.0 · 26 novembre 2026
 
 ## 1. Sintesi del progetto
 
@@ -252,7 +252,7 @@ L'MVP non richiede addestramento: si usa un LLM con prompt di sistema chiaro, es
 - Poche informazioni per volta, le più importanti in alto.
 - Codice colore coerente per priorità (alta, media, bassa).
 - Ogni azione dell'AI è sempre visibile, spiegata e annullabile.
-- Stile curato e riconoscibile, in linea con il nome del team CODE PLAY (premio migliore grafica).
+- Stile curato e riconoscibile, in linea con il nome del team DRAFT PUNK (premio migliore grafica).
 
 ## 12. Sicurezza e privacy
 

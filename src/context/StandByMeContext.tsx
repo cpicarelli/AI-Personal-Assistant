@@ -47,7 +47,7 @@ const DEMO_INCOMING_EMAILS: Omit<Email, "id" | "date">[] = [
   {
     fromId: "c2",
     from: "laura.ferrari@acmebank.it",
-    to: ["marco.bianchi@codeplay.it"],
+    to: ["marco.bianchi@draftpunk.it"],
     subject: "URGENTE: Firma addendum SLA entro le 17:00",
     body: "Ciao Marco,\nil team legale di Acme Bank ha appena approvato l'addendum SLA per il go-live di venerdì. Ci serve la tua controfirma entro le 17:00 di oggi per sbloccare il rilascio in produzione.\n\nGrazie,\nLaura",
     attachments: [{ name: "Addendum_SLA_AcmeBank_v2.pdf", type: "pdf", sizeKb: 420 }],
@@ -73,7 +73,7 @@ const DEMO_INCOMING_EMAILS: Omit<Email, "id" | "date">[] = [
   {
     fromId: null,
     from: "davide.moretti@finovate.eu",
-    to: ["marco.bianchi@codeplay.it"],
+    to: ["marco.bianchi@draftpunk.it"],
     subject: "Richiesta demo Mailgic per 40 manager",
     body: "Buongiorno Marco,\nabbiamo visto la vostra piattaforma e vorremmo organizzare una call conoscitiva domani mattina alle 11:00 per valutare un rollout su 40 manager.\n\nA presto,\nDavide Moretti",
     attachments: [],
@@ -103,7 +103,7 @@ const DEMO_INCOMING_EMAILS: Omit<Email, "id" | "date">[] = [
   {
     fromId: "c4",
     from: "elena.marino@novaenergia.it",
-    to: ["marco.bianchi@codeplay.it"],
+    to: ["marco.bianchi@draftpunk.it"],
     subject: "Aggiornamento KPI Q4 e materiali workshop",
     body: "Ciao Marco,\nin allegato trovi le slide aggiornate con i KPI Q4 in vista del nostro prossimo workshop operativo.\n\nA presto,\nElena",
     attachments: [{ name: "KPI_Q4_NovaEnergia.pptx", type: "pptx", sizeKb: 1280 }],
@@ -129,7 +129,7 @@ const DEMO_INCOMING_EMAILS: Omit<Email, "id" | "date">[] = [
   {
     fromId: null,
     from: "premi@offerte-vincenti.biz",
-    to: ["marco.bianchi@codeplay.it"],
+    to: ["marco.bianchi@draftpunk.it"],
     subject: "Congratulazioni! Hai vinto un buono regalo da 500€",
     body: "Congratulazioni Marco!\nSei stato selezionato come vincitore del nostro premio mensile. Clicca qui per riscattare subito il tuo buono regalo da 500€. Offerta esclusiva valida solo per oggi!",
     attachments: [],
@@ -154,7 +154,7 @@ const DEMO_INCOMING_EMAILS: Omit<Email, "id" | "date">[] = [
   {
     fromId: null,
     from: "sicurezza@acmebank-verifica.com",
-    to: ["marco.bianchi@codeplay.it"],
+    to: ["marco.bianchi@draftpunk.it"],
     subject: "Azione richiesta: verifica il tuo account entro 24 ore",
     body: "Gentile cliente,\nabbiamo rilevato un accesso anomalo. Per evitare il blocco dell'account inserisci le tue credenziali e la password al link seguente entro 24 ore.\n\nServizio Sicurezza",
     attachments: [],
@@ -1335,7 +1335,7 @@ export function StandByMeProvider({
         ? { connected: false, accountEmail: null, lastSyncedAt: null }
         : {
             connected: true,
-            accountEmail: accountEmail ?? "marco.bianchi@codeplay.it",
+            accountEmail: accountEmail ?? "marco.bianchi@draftpunk.it",
             lastSyncedAt: new Date().toISOString(),
           };
 

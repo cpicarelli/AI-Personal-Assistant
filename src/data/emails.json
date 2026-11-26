@@ -3,7 +3,7 @@
     "fromId": "c2",
     "from": "laura.ferrari@acmebank.it",
     "to": [
-      "marco.bianchi@codeplay.it"
+      "marco.bianchi@draftpunk.it"
     ],
     "subject": "URGENTE: Firma addendum SLA entro le 17:00",
     "body": "Ciao Marco,\nil team legale di Acme Bank ha appena approvato l'addendum SLA per il go-live di venerdì. Ci serve la tua controfirma entro le 17:00 di oggi per sbloccare il rilascio in produzione.\n\nGrazie,\nLaura",
@@ -80,7 +80,7 @@
     "fromId": "c5",
     "from": "l.ferri@acmebank.it",
     "to": [
-      "marco.bianchi@codeplay.it"
+      "marco.bianchi@draftpunk.it"
     ],
     "date": "2026-11-26T08:42:00",
     "subject": "Urgente: revisione contratto entro venerdì",
@@ -160,8 +160,8 @@
     "fromId": "c6",
     "from": "e.marino@novaenergia.it",
     "to": [
-      "marco.bianchi@codeplay.it",
-      "sara.verdi@codeplay.it"
+      "marco.bianchi@draftpunk.it",
+      "sara.verdi@draftpunk.it"
     ],
     "date": "2026-11-26T09:15:00",
     "subject": "Errore nel portale clienti: impossibile scaricare le fatture",
@@ -223,8 +223,8 @@
     "fromId": "c5",
     "from": "l.ferri@acmebank.it",
     "to": [
-      "marco.bianchi@codeplay.it",
-      "paolo.greco@codeplay.it"
+      "marco.bianchi@draftpunk.it",
+      "paolo.greco@draftpunk.it"
     ],
     "date": "2026-11-25T16:30:00",
     "subject": "Richiesta preventivo: modulo di reportistica",
@@ -291,7 +291,7 @@
     "fromId": "c7",
     "from": "anna.conti@retailplus.it",
     "to": [
-      "marco.bianchi@codeplay.it"
+      "marco.bianchi@draftpunk.it"
     ],
     "date": "2026-11-25T11:20:00",
     "subject": "Stato avanzamento del progetto",
@@ -353,8 +353,8 @@
     "fromId": "c8",
     "from": "d.costa@logitrans.it",
     "to": [
-      "marco.bianchi@codeplay.it",
-      "giulia.russo@codeplay.it"
+      "marco.bianchi@draftpunk.it",
+      "giulia.russo@draftpunk.it"
     ],
     "date": "2026-11-24T10:05:00",
     "subject": "Sollecito pagamento fattura n. 2026/418",
@@ -419,9 +419,9 @@
     "id": "e6",
     "userId": "u1",
     "fromId": "c2",
-    "from": "sara.verdi@codeplay.it",
+    "from": "sara.verdi@draftpunk.it",
     "to": [
-      "marco.bianchi@codeplay.it"
+      "marco.bianchi@draftpunk.it"
     ],
     "date": "2026-11-26T09:50:00",
     "subject": "Code review release 2.3",
@@ -480,12 +480,12 @@
     "id": "e7",
     "userId": "u1",
     "fromId": "c4",
-    "from": "paolo.greco@codeplay.it",
+    "from": "paolo.greco@draftpunk.it",
     "to": [
-      "marco.bianchi@codeplay.it",
-      "sara.verdi@codeplay.it",
-      "giulia.russo@codeplay.it",
-      "chiara.lombardi@codeplay.it"
+      "marco.bianchi@draftpunk.it",
+      "sara.verdi@draftpunk.it",
+      "giulia.russo@draftpunk.it",
+      "chiara.lombardi@draftpunk.it"
     ],
     "date": "2026-11-26T10:05:00",
     "subject": "Pranzo di team venerdì",
@@ -531,7 +531,7 @@
     "fromId": null,
     "from": "news@techweekly.com",
     "to": [
-      "marco.bianchi@codeplay.it"
+      "marco.bianchi@draftpunk.it"
     ],
     "date": "2026-11-26T07:00:00",
     "subject": "Le 10 novità AI della settimana",
@@ -569,7 +569,7 @@
     "fromId": null,
     "from": "eventi@cloudacademy-italia.it",
     "to": [
-      "marco.bianchi@codeplay.it"
+      "marco.bianchi@draftpunk.it"
     ],
     "date": "2026-11-25T18:00:00",
     "subject": "Webinar gratuito: AI generativa in azienda",
@@ -607,7 +607,7 @@
     "fromId": "c6",
     "from": "e.marino@novaenergia.it",
     "to": [
-      "marco.bianchi@codeplay.it"
+      "marco.bianchi@draftpunk.it"
     ],
     "date": "2026-11-23T14:00:00",
     "subject": "Report mensile di ottobre",
@@ -655,7 +655,7 @@
     "fromId": null,
     "from": "r.galli@medicaitalia.it",
     "to": [
-      "marco.bianchi@codeplay.it"
+      "marco.bianchi@draftpunk.it"
     ],
     "date": "2026-11-26T10:20:00",
     "subject": "Richiesta informazioni per un progetto di digitalizzazione",

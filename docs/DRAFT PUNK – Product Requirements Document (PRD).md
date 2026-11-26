@@ -1,6 +1,6 @@
-# CODE PLAY – Product Requirements Document (PRD)
+# DRAFT PUNK – Product Requirements Document (PRD)
 
-**Prodotto:** Stand By Me – AI Personal Assistant per la gestione delle email **Team:** CODE PLAY **Contesto:** Challenge / Hackathon – Traccia 3 "Stand By Me (Ben E. King)" **Versione:** 1.0 (MVP) **Data:** 26 novembre 2026
+**Prodotto:** Stand By Me – AI Personal Assistant per la gestione delle email **Team:** DRAFT PUNK **Contesto:** Challenge / Hackathon – Traccia 3 "Stand By Me (Ben E. King)" **Versione:** 1.0 (MVP) **Data:** 26 novembre 2026
 
 ---
 

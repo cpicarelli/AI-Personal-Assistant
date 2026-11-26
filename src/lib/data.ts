@@ -24,7 +24,7 @@ export const initialSettings: Settings = settingsJson as Settings;
 export const initialConfirmedCalendarEvents: CalendarEvent[] = [
   {
     id: "cal-base-1",
-    title: "Allineamento settimanale team CODE PLAY",
+    title: "Allineamento settimanale team DRAFT PUNK",
     start: "2026-11-26T09:00:00",
     durationMinutes: 45,
     participants: ["Marco Bianchi", "Sara Verdi", "Giulia Russo", "Paolo Greco", "Chiara Lombardi"],

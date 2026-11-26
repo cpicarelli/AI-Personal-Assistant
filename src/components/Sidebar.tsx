@@ -66,7 +66,7 @@ export function Sidebar() {
             </div>
             <div>
               <div className="text-[11px] font-bold tracking-wider text-[#4F46E5]">
-                CODE PLAY
+                DRAFT PUNK
               </div>
               <div className="text-sm font-semibold leading-tight text-[#0F172A]">
                 Mailgic

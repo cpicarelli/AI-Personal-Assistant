@@ -5,7 +5,7 @@ import { StandByMeProvider } from "@/context/StandByMeContext";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
 export const metadata: Metadata = {
-  title: "Mailgic · CODE PLAY — AI Personal Assistant",
+  title: "Mailgic · DRAFT PUNK — AI Personal Assistant",
   description:
     "AI Personal Assistant per manager dedicato alla gestione intelligente delle email, task, scadenze e autonomia trasparente.",
 };
