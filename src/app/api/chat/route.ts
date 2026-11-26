@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { generateLocalChatResponse } from "@/lib/ai-fallback";
 import { readFullState } from "@/lib/db";
+import { generateStructuredJson } from "@/lib/llm";
 
 const chatRequestSchema = z.object({
   message: z.string().min(1),
@@ -43,59 +44,36 @@ export async function POST(req: NextRequest) {
     const settings = parsed.data.settings ?? db.settings;
     const activeContext = parsed.data.activeContext;
 
-    const apiKey = process.env.LLM_API_KEY;
-    if (apiKey) {
-      try {
-        const contextSummary = emails.map((e: (typeof db.emails)[number]) => ({
-          id: e.id,
-          from: e.from,
-          subject: e.subject,
-          status: e.status,
-          priority: e.ai?.priority,
-          summary: e.ai?.summary,
-          deadlines: e.ai?.deadlines,
-        }));
+    const contextSummary = emails.map((e: (typeof db.emails)[number]) => ({
+      id: e.id,
+      from: e.from,
+      subject: e.subject,
+      status: e.status,
+      priority: e.ai?.priority,
+      summary: e.ai?.summary,
+      deadlines: e.ai?.deadlines,
+    }));
 
-        const screenInfo = activeContext
-          ? `Schermata attiva: ${activeContext.screenName} (${activeContext.route})${activeContext.selectedEmailId ? `, Email selezionata: ${activeContext.selectedEmailId}` : ""}${activeContext.selectedDate ? `, Data selezionata: ${activeContext.selectedDate}` : ""}.`
-          : "";
+    const screenInfo = activeContext
+      ? `Schermata attiva: ${activeContext.screenName} (${activeContext.route})${activeContext.selectedEmailId ? `, Email selezionata: ${activeContext.selectedEmailId}` : ""}${activeContext.selectedDate ? `, Data selezionata: ${activeContext.selectedDate}` : ""}.`
+      : "";
 
-        const response = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [
-                {
-                  parts: [
-                    {
-                      text: `Sei Stand By Me, l'assistente AI personale di Marco Bianchi (CODE PLAY). Rispondi in italiano chiaro e conciso usando SOLO i dati forniti. Restituisci JSON {"reply": string, "citedEmailIds": string[], "citedTaskIds": string[]}.\nOggi: ${settings.demoToday}\n${screenInfo}\nEmail: ${JSON.stringify(contextSummary)}\nTask: ${JSON.stringify(tasks)}\nDomanda utente: ${parsed.data.message}`,
-                    },
-                  ],
-                },
-              ],
-              generationConfig: { responseMimeType: "application/json" },
-            }),
-          }
-        );
+    const llmResult = await generateStructuredJson(
+      `Sei Stand By Me, l'assistente AI personale di Marco Bianchi (CODE PLAY). Rispondi in italiano chiaro e conciso usando SOLO i dati forniti. Restituisci JSON {"reply": string, "citedEmailIds": string[], "citedTaskIds": string[]}.
+Oggi: ${settings.demoToday}
+${screenInfo}
+Email: ${JSON.stringify(contextSummary)}
+Task: ${JSON.stringify(tasks)}
+Domanda utente: ${parsed.data.message}`,
+      llmChatOutputSchema
+    );
 
-        if (response.ok) {
-          const data = await response.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (text) {
-            const validated = llmChatOutputSchema.safeParse(JSON.parse(text));
-            if (validated.success) {
-              return NextResponse.json({
-                source: "llm",
-                ...validated.data,
-              });
-            }
-          }
-        }
-      } catch {
-        // Fallback locale garantito
-      }
+    if (llmResult) {
+      return NextResponse.json({
+        source: "llm",
+        provider: llmResult.provider,
+        ...llmResult.data,
+      });
     }
 
     const local = generateLocalChatResponse(

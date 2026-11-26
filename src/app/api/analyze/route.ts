@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { initialEmails } from "@/lib/data";
+import { generateStructuredJson } from "@/lib/llm";
 
 const analyzeRequestSchema = z.object({
   emailId: z.string().optional(),
@@ -65,48 +66,22 @@ export async function POST(req: NextRequest) {
       ? initialEmails.find((e) => e.id === emailId)
       : undefined;
 
-    const apiKey = process.env.LLM_API_KEY;
-    if (apiKey && (subject || precomputed?.subject)) {
-      try {
-        const promptSubject = subject ?? precomputed?.subject ?? "";
-        const promptBody = body ?? precomputed?.body ?? "";
-        const promptFrom = from ?? precomputed?.from ?? "";
+    if (subject || precomputed?.subject) {
+      const promptSubject = subject ?? precomputed?.subject ?? "";
+      const promptBody = body ?? precomputed?.body ?? "";
+      const promptFrom = from ?? precomputed?.from ?? "";
 
-        const response = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [
-                {
-                  parts: [
-                    {
-                      text: `Analizza questa email aziendale per il manager Marco Bianchi (CODE PLAY) e rispondi SOLO con JSON valido conforme allo schema AI.\nDa: ${promptFrom}\nOggetto: ${promptSubject}\nTesto: ${promptBody}`,
-                    },
-                  ],
-                },
-              ],
-              generationConfig: { responseMimeType: "application/json" },
-            }),
-          }
-        );
+      const llmResult = await generateStructuredJson(
+        `Analizza questa email aziendale per il manager Marco Bianchi (CODE PLAY) e rispondi SOLO con JSON valido conforme allo schema AI.\nDa: ${promptFrom}\nOggetto: ${promptSubject}\nTesto: ${promptBody}`,
+        aiAnalysisOutputSchema
+      );
 
-        if (response.ok) {
-          const data = await response.json();
-          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (text) {
-            const validated = aiAnalysisOutputSchema.safeParse(JSON.parse(text));
-            if (validated.success) {
-              return NextResponse.json({
-                source: "llm",
-                ai: validated.data,
-              });
-            }
-          }
-        }
-      } catch {
-        // Fallback silenzioso sul dataset pre-calcolato
+      if (llmResult) {
+        return NextResponse.json({
+          source: "llm",
+          provider: llmResult.provider,
+          ai: llmResult.data,
+        });
       }
     }
 
