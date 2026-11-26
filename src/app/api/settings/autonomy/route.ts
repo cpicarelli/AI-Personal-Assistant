@@ -9,7 +9,7 @@ const autonomySchema = z.object({
   autoCreateTasks: z.boolean(),
   autoSendReply: z.boolean(),
   autoAddCalendar: z.boolean(),
-  autoAddContact: z.boolean(),
+  autoSendReminders: z.boolean().optional(),
   minConfidenceForAutoAction: z.number().min(0.5).max(1),
 });
 

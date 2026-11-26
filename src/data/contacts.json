@@ -92,7 +92,7 @@
     "email": "e.marino@novaenergia.it",
     "type": "cliente",
     "company": "Nova Energia",
-    "tier": "standard"
+    "tier": "vip"
   },
   {
     "id": "c12",
@@ -119,5 +119,13 @@
     "type": "cliente",
     "company": "Hotel Aurora",
     "tier": "vip"
+  },
+  {
+    "id": "c-1795699291620",
+    "name": "Laura Ferrari",
+    "email": "laura.ferrari@acmebank.it",
+    "type": "cliente",
+    "company": "Acme Bank",
+    "tier": "standard"
   }
 ]

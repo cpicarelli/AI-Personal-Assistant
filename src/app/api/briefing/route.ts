@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { readFullState } from "@/lib/db";
+import { isInTrash } from "@/lib/mailbox";
 
 export async function GET() {
-  const { contacts, emails, settings, tasks } = await readFullState();
+  const state = await readFullState();
+  const { contacts, settings, tasks } = state;
+  const emails = state.emails.filter((e) => !isInTrash(e) && !e.ai.isSpam);
   const today = settings.demoToday;
   const urgent = emails.filter(
     (e) => e.ai.priority === "alta" && e.status === "da_gestire"

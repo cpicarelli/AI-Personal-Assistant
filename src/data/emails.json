@@ -17,110 +17,62 @@
     "status": "da_gestire",
     "ai": {
       "category": "cliente",
-      "folder": "Clienti VIP",
+      "folder": "Nuovi contatti",
       "isSpam": false,
       "isNewsletter": false,
       "priority": "alta",
-      "priorityReason": "Cliente VIP + scadenza odierna entro le 17:00",
+      "priorityReason": "Nuovo contatto commerciale + Scadenza oggi o superata",
       "flagReason": null,
-      "summary": "Acme Bank richiede la controfirma dell'addendum SLA entro le 17:00 per sbloccare il rilascio.",
+      "summary": "Laura richiede la controfirma dell'addendum SLA entro le 17:00 di oggi per sbloccare il rilascio in produzione.",
       "deadlines": [
         {
           "date": "2026-11-26",
-          "description": "Controfirma addendum SLA Acme Bank"
+          "description": "controfirma addendum SLA"
         }
       ],
-      "taskIds": [],
-      "suggestedReply": "Ciao Laura,\n\nperfetto, verifico subito l'addendum SLA e ti invio il documento controfirmato prima delle 17:00.\n\nUn saluto,\nMarco",
+      "taskIds": [
+        "t-ai-e-live-1795699185577-1795699207607-0"
+      ],
+      "suggestedReply": "Ciao Laura,\n\nconfermo di aver ricevuto l'addendum SLA e provvederò a firmarlo entro le 17:00 di oggi.\n\nGrazie per la collaborazione.\n\nCordiali saluti,\nMarco Bianchi\nProject Manager",
       "calendarEvent": null,
       "attachmentSummary": "Addendum SLA v2 (420 KB) pronto per firma digitale.",
-      "suggestedContact": null,
-      "confidence": 0.96
-    },
-    "id": "e-live-1795693699695",
-    "date": "2026-11-26T11:48:19.695Z"
-  },
-  {
-    "fromId": "c2",
-    "from": "laura.ferrari@acmebank.it",
-    "to": [
-      "marco.bianchi@codeplay.it"
-    ],
-    "subject": "URGENTE: Firma addendum SLA entro le 17:00",
-    "body": "Ciao Marco,\nil team legale di Acme Bank ha appena approvato l'addendum SLA per il go-live di venerdì. Ci serve la tua controfirma entro le 17:00 di oggi per sbloccare il rilascio in produzione.\n\nGrazie,\nLaura",
-    "attachments": [
-      {
-        "name": "Addendum_SLA_AcmeBank_v2.pdf",
-        "type": "pdf",
-        "sizeKb": 420
-      }
-    ],
-    "status": "da_gestire",
-    "ai": {
-      "category": "cliente",
-      "folder": "Clienti VIP",
-      "isSpam": false,
-      "isNewsletter": false,
-      "priority": "alta",
-      "priorityReason": "Cliente VIP + scadenza odierna entro le 17:00",
-      "flagReason": null,
-      "summary": "Acme Bank richiede la controfirma dell'addendum SLA entro le 17:00 per sbloccare il rilascio.",
-      "deadlines": [
+      "suggestedContact": {
+        "name": "Laura Ferrari",
+        "email": "laura.ferrari@acmebank.it",
+        "company": "Acme Bank",
+        "type": "cliente"
+      },
+      "confidence": 0.98,
+      "priorityScore": 93,
+      "priorityFactors": [
         {
-          "date": "2026-11-26",
-          "description": "Controfirma addendum SLA Acme Bank"
-        }
-      ],
-      "taskIds": [],
-      "suggestedReply": "Ciao Laura,\n\nperfetto, verifico subito l'addendum SLA e ti invio il documento controfirmato prima delle 17:00.\n\nUn saluto,\nMarco",
-      "calendarEvent": null,
-      "attachmentSummary": "Addendum SLA v2 (420 KB) pronto per firma digitale.",
-      "suggestedContact": null,
-      "confidence": 0.96
-    },
-    "id": "e-live-1795693662126",
-    "date": "2026-11-26T11:47:42.126Z"
-  },
-  {
-    "fromId": "c2",
-    "from": "laura.ferrari@acmebank.it",
-    "to": [
-      "marco.bianchi@codeplay.it"
-    ],
-    "subject": "URGENTE: Firma addendum SLA entro le 17:00",
-    "body": "Ciao Marco,\nil team legale di Acme Bank ha appena approvato l'addendum SLA per il go-live di venerdì. Ci serve la tua controfirma entro le 17:00 di oggi per sbloccare il rilascio in produzione.\n\nGrazie,\nLaura",
-    "attachments": [
-      {
-        "name": "Addendum_SLA_AcmeBank_v2.pdf",
-        "type": "pdf",
-        "sizeKb": 420
-      }
-    ],
-    "status": "da_gestire",
-    "ai": {
-      "category": "cliente",
-      "folder": "Clienti VIP",
-      "isSpam": false,
-      "isNewsletter": false,
-      "priority": "alta",
-      "priorityReason": "Cliente VIP + scadenza odierna entro le 17:00",
-      "flagReason": null,
-      "summary": "Acme Bank richiede la controfirma dell'addendum SLA entro le 17:00 per sbloccare il rilascio.",
-      "deadlines": [
+          "factor": "Nuovo contatto commerciale",
+          "points": 30
+        },
         {
-          "date": "2026-11-26",
-          "description": "Controfirma addendum SLA Acme Bank"
+          "factor": "Scadenza oggi o superata",
+          "points": 25
+        },
+        {
+          "factor": "Parole di urgenza (urgente, entro)",
+          "points": 10
+        },
+        {
+          "factor": "Richiesta di azione",
+          "points": 10
+        },
+        {
+          "factor": "Valutazione AI: rilascio produzione urgente",
+          "points": 18
         }
       ],
-      "taskIds": [],
-      "suggestedReply": "Ciao Laura,\n\nperfetto, verifico subito l'addendum SLA e ti invio il documento controfirmato prima delle 17:00.\n\nUn saluto,\nMarco",
-      "calendarEvent": null,
-      "attachmentSummary": "Addendum SLA v2 (420 KB) pronto per firma digitale.",
-      "suggestedContact": null,
-      "confidence": 0.96
+      "suggestedTasks": [],
+      "analysisSource": "llm",
+      "analysisProvider": "groq · openai/gpt-oss-120b",
+      "analyzedAt": "2026-11-26T13:20:07.607Z"
     },
-    "id": "e-live-1795693652759",
-    "date": "2026-11-26T11:47:32.759Z"
+    "id": "e-live-1795699185577",
+    "date": "2026-11-26T13:19:45.577Z"
   },
   {
     "id": "e1",
@@ -141,24 +93,24 @@
       }
     ],
     "ai": {
-      "category": "cliente",
-      "folder": "Clienti VIP",
-      "isSpam": false,
+      "category": "spam",
+      "folder": "Spam",
+      "isSpam": true,
       "isNewsletter": false,
-      "priority": "alta",
-      "priorityReason": "Cliente VIP, scadenza tra 2 giorni",
-      "priorityScore": 90,
+      "priority": "bassa",
+      "priorityReason": "Cliente VIP + Scadenza tra 2 giorni",
+      "priorityScore": 93,
       "priorityFactors": [
         {
           "factor": "Cliente VIP",
           "points": 35
         },
         {
-          "factor": "Scadenza entro 2 giorni",
+          "factor": "Scadenza tra 2 giorni",
           "points": 20
         },
         {
-          "factor": "Parole di urgenza",
+          "factor": "Parole di urgenza (urgente, entro)",
           "points": 10
         },
         {
@@ -166,33 +118,41 @@
           "points": 10
         },
         {
-          "factor": "Valutazione AI: rinnovo contrattuale con cliente strategico",
-          "points": 15
+          "factor": "Valutazione AI: Revisione contratto urgente per cliente VIP",
+          "points": 18
         }
       ],
-      "flagReason": null,
-      "summary": "Acme Bank chiede osservazioni sulla bozza di rinnovo del contratto entro venerdì 28 e propone una call lunedì alle 10.",
+      "flagReason": "Segnalata manualmente come spam",
+      "summary": "Luca Ferri di Acme Bank ha inviato la bozza del contratto di rinnovo, richiedendo le osservazioni entro venerdì 28 novembre e la verifica degli SLA a Sara. Propone inoltre una call per lunedì alle 10:00 per finalizzare.",
       "deadlines": [
         {
           "date": "2026-11-28",
-          "description": "Osservazioni sul contratto di rinnovo"
+          "description": "Invio osservazioni sulla bozza di contratto"
         }
       ],
       "taskIds": [
         "t1",
-        "t2"
+        "t2",
+        "t-ai-e1-1795699100449-0",
+        "t-ai-e1-1795699100449-1"
       ],
-      "suggestedReply": "Ciao Luca, grazie per la bozza. Sara verificherà la parte sugli SLA e ti invieremo le nostre osservazioni entro venerdì. Lunedì alle 10 va benissimo, ti mando l'invito. A presto, Marco",
+      "suggestedReply": null,
       "calendarEvent": {
-        "title": "Call rinnovo contratto Acme Bank",
+        "title": "Call chiusura contratto - Acme Bank",
         "start": "2026-11-30T10:00:00",
         "durationMinutes": 30
       },
       "attachmentSummary": "Bozza di contratto di rinnovo di 12 pagine: durata 24 mesi, SLA con disponibilità del 99,5%, penali all'articolo 9 e clausola di riservatezza all'articolo 7.",
       "suggestedContact": null,
-      "confidence": 0.93
+      "confidence": 0.98,
+      "suggestedTasks": [],
+      "analysisSource": "llm",
+      "analysisProvider": "gemini · gemini-3.5-flash",
+      "analyzedAt": "2026-11-26T13:18:20.449Z",
+      "spamSuspected": false,
+      "folderBeforeSpam": "Clienti VIP"
     },
-    "status": "da_gestire"
+    "status": "archiviata"
   },
   {
     "id": "e2",
@@ -638,82 +598,6 @@
       "attachmentSummary": null,
       "suggestedContact": null,
       "confidence": 0.96
-    },
-    "status": "archiviata"
-  },
-  {
-    "id": "e10",
-    "userId": "u1",
-    "fromId": null,
-    "from": "promo@premi-esclusivi.biz",
-    "to": [
-      "marco.bianchi@codeplay.it"
-    ],
-    "date": "2026-11-26T03:12:00",
-    "subject": "Congratulazioni! Hai vinto un buono da 500 €",
-    "body": "Sei stato selezionato tra migliaia di utenti! Clicca subito sul link per riscattare il tuo buono da 500 € prima che scada.",
-    "attachments": [],
-    "ai": {
-      "category": "spam",
-      "folder": "Spam",
-      "isSpam": true,
-      "isNewsletter": false,
-      "priority": "bassa",
-      "priorityReason": "Spam",
-      "priorityScore": 0,
-      "priorityFactors": [
-        {
-          "factor": "Spam: punteggio azzerato",
-          "points": 0
-        }
-      ],
-      "flagReason": "Mittente sconosciuto, dominio bloccato, promessa di un premio e link sospetto",
-      "summary": "Email promozionale ingannevole che promette un buono in regalo.",
-      "deadlines": [],
-      "taskIds": [],
-      "suggestedReply": null,
-      "calendarEvent": null,
-      "attachmentSummary": null,
-      "suggestedContact": null,
-      "confidence": 0.99
-    },
-    "status": "archiviata"
-  },
-  {
-    "id": "e11",
-    "userId": "u1",
-    "fromId": null,
-    "from": "it-support@codeplay-security.co",
-    "to": [
-      "marco.bianchi@codeplay.it"
-    ],
-    "date": "2026-11-26T06:45:00",
-    "subject": "Password in scadenza: verifica il tuo account entro 24 ore",
-    "body": "Gentile utente, la tua password aziendale scadrà tra 24 ore. Per evitare il blocco dell'account inserisci le tue credenziali al link seguente.",
-    "attachments": [],
-    "ai": {
-      "category": "phishing",
-      "folder": "Spam",
-      "isSpam": true,
-      "isNewsletter": false,
-      "priority": "bassa",
-      "priorityReason": "Tentativo di phishing",
-      "priorityScore": 0,
-      "priorityFactors": [
-        {
-          "factor": "Phishing: punteggio azzerato",
-          "points": 0
-        }
-      ],
-      "flagReason": "Dominio simile ma diverso da quello aziendale (codeplay-security.co) e richiesta urgente di credenziali",
-      "summary": "Falsa comunicazione dell'assistenza IT che chiede di inserire le credenziali aziendali.",
-      "deadlines": [],
-      "taskIds": [],
-      "suggestedReply": null,
-      "calendarEvent": null,
-      "attachmentSummary": null,
-      "suggestedContact": null,
-      "confidence": 0.97
     },
     "status": "archiviata"
   },

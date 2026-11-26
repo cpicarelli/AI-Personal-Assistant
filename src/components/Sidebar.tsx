@@ -16,6 +16,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useStandByMe } from "@/context/StandByMeContext";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const MAIN_NAV_ITEMS = [
   { href: "/", label: "Daily Briefing", shortLabel: "Briefing", icon: LayoutDashboard },
@@ -68,7 +69,7 @@ export function Sidebar() {
                 CODE PLAY
               </div>
               <div className="text-sm font-semibold leading-tight text-[#0F172A]">
-                Stand By Me
+                Mailgic
               </div>
             </div>
           </Link>
@@ -112,6 +113,8 @@ export function Sidebar() {
 
         {/* Bottom-aligned Controls & Settings */}
         <div className="space-y-2 border-t border-[#E2E8F0] p-3">
+          <ThemeToggle variant="full" />
+
           <button
             type="button"
             onClick={() => setIsChatOpen((prev) => !prev)}

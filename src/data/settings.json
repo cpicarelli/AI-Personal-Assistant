@@ -1,7 +1,15 @@
 {
   "mailboxOwnerId": "c1",
   "demoToday": "2026-11-26",
-  "folders": ["Clienti VIP", "Clienti standard", "Nuovi contatti", "Interno", "Amministrazione", "Newsletter", "Spam"],
+  "folders": [
+    "Clienti VIP",
+    "Clienti standard",
+    "Nuovi contatti",
+    "Interno",
+    "Amministrazione",
+    "Newsletter",
+    "asdadafds"
+  ],
   "autonomy": {
     "autoArchiveNewsletter": true,
     "autoMoveSpam": true,
@@ -12,8 +20,15 @@
     "minConfidenceForAutoAction": 0.85
   },
   "priority": {
-    "vipTiers": ["vip"],
-    "urgentKeywords": ["urgente", "entro", "scadenza", "bloccante"],
+    "vipTiers": [
+      "vip"
+    ],
+    "urgentKeywords": [
+      "urgente",
+      "entro",
+      "scadenza",
+      "bloccante"
+    ],
     "senderPoints": {
       "vip": 35,
       "nuovo_contatto": 30,
@@ -31,11 +46,22 @@
     "actionRequestedPoints": 10,
     "aiMaxPoints": 20,
     "spamAndNewsletterScore": 0,
-    "thresholds": { "alta": 60, "media": 35 }
+    "thresholds": {
+      "alta": 60,
+      "media": 35
+    }
   },
   "filters": {
-    "trustedDomains": ["codeplay.it", "acmebank.it", "novaenergia.it", "retailplus.it", "logitrans.it"],
-    "blockedDomains": ["premi-esclusivi.biz"]
+    "trustedDomains": [
+      "codeplay.it",
+      "acmebank.it",
+      "novaenergia.it",
+      "retailplus.it",
+      "logitrans.it"
+    ],
+    "blockedDomains": [
+      "premi-esclusivi.biz"
+    ]
   },
   "privacy": {
     "maskPersonalData": true,
@@ -47,5 +73,6 @@
     "connected": false,
     "accountEmail": null,
     "lastSyncedAt": null
-  }
+  },
+  "ai": null
 }

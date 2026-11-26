@@ -1,12 +1,129 @@
 [
-  { "id": "t1", "userId": "u1", "emailId": "e1", "title": "Inviare osservazioni sul contratto di rinnovo Acme Bank", "ownerId": "c1", "dueDate": "2026-11-28", "priority": "alta", "done": false },
-  { "id": "t2", "userId": "u1", "emailId": "e1", "title": "Verificare gli SLA nel contratto Acme Bank", "ownerId": "c2", "dueDate": "2026-11-27", "priority": "alta", "done": false },
-  { "id": "t3", "userId": "u1", "emailId": "e2", "title": "Risolvere l'errore 500 sul download delle fatture del portale Nova Energia", "ownerId": "c2", "dueDate": "2026-11-26", "priority": "alta", "done": false },
-  { "id": "t4", "userId": "u1", "emailId": "e3", "title": "Preparare il preventivo del modulo di reportistica per Acme Bank", "ownerId": "c4", "dueDate": "2026-12-03", "priority": "alta", "done": false },
-  { "id": "t5", "userId": "u1", "emailId": "e4", "title": "Preparare le slide di avanzamento per RetailPlus", "ownerId": "c1", "dueDate": "2026-12-01", "priority": "media", "done": false },
-  { "id": "t6", "userId": "u1", "emailId": "e5", "title": "Verificare il pagamento della fattura LogiTrans 2026/418", "ownerId": "c3", "dueDate": "2026-11-25", "priority": "alta", "done": false },
-  { "id": "t7", "userId": "u1", "emailId": "e6", "title": "Approvare la pull request della release 2.3", "ownerId": "c1", "dueDate": "2026-11-27", "priority": "media", "done": false },
-  { "id": "t8", "userId": "u1", "emailId": "e4", "title": "Inviare il verbale del kick-off a RetailPlus", "ownerId": "c1", "dueDate": "2026-11-20", "priority": "media", "done": true },
-  { "id": "t9", "userId": "u1", "emailId": "e2", "title": "Aggiornare Nova Energia sullo stato dell'intervento entro le 14", "ownerId": "c9", "dueDate": "2026-11-26", "priority": "alta", "done": false },
-  { "id": "t10", "userId": "u1", "emailId": "e13", "title": "Organizzare la call conoscitiva con Medica Italia", "ownerId": "c4", "dueDate": "2026-11-27", "priority": "alta", "done": false }
+  {
+    "id": "t1",
+    "userId": "u1",
+    "emailId": "e1",
+    "title": "Inviare osservazioni sul contratto di rinnovo Acme Bank",
+    "ownerId": "c1",
+    "dueDate": "2026-11-28",
+    "priority": "alta",
+    "done": true
+  },
+  {
+    "id": "t2",
+    "userId": "u1",
+    "emailId": "e1",
+    "title": "Verificare gli SLA nel contratto Acme Bank",
+    "ownerId": "c2",
+    "dueDate": "2026-11-27",
+    "priority": "alta",
+    "done": true
+  },
+  {
+    "id": "t3",
+    "userId": "u1",
+    "emailId": "e2",
+    "title": "Risolvere l'errore 500 sul download delle fatture del portale Nova Energia",
+    "ownerId": "c2",
+    "dueDate": "2026-11-26",
+    "priority": "alta",
+    "done": false
+  },
+  {
+    "id": "t4",
+    "userId": "u1",
+    "emailId": "e3",
+    "title": "Preparare il preventivo del modulo di reportistica per Acme Bank",
+    "ownerId": "c4",
+    "dueDate": "2026-12-03",
+    "priority": "alta",
+    "done": false
+  },
+  {
+    "id": "t5",
+    "userId": "u1",
+    "emailId": "e4",
+    "title": "Preparare le slide di avanzamento per RetailPlus",
+    "ownerId": "c1",
+    "dueDate": "2026-12-01",
+    "priority": "media",
+    "done": false
+  },
+  {
+    "id": "t6",
+    "userId": "u1",
+    "emailId": "e5",
+    "title": "Verificare il pagamento della fattura LogiTrans 2026/418",
+    "ownerId": "c3",
+    "dueDate": "2026-11-25",
+    "priority": "alta",
+    "done": false
+  },
+  {
+    "id": "t7",
+    "userId": "u1",
+    "emailId": "e6",
+    "title": "Approvare la pull request della release 2.3",
+    "ownerId": "c1",
+    "dueDate": "2026-11-27",
+    "priority": "media",
+    "done": false
+  },
+  {
+    "id": "t8",
+    "userId": "u1",
+    "emailId": "e4",
+    "title": "Inviare il verbale del kick-off a RetailPlus",
+    "ownerId": "c1",
+    "dueDate": "2026-11-20",
+    "priority": "media",
+    "done": true
+  },
+  {
+    "id": "t9",
+    "userId": "u1",
+    "emailId": "e2",
+    "title": "Aggiornare Nova Energia sullo stato dell'intervento entro le 14",
+    "ownerId": "c9",
+    "dueDate": "2026-11-26",
+    "priority": "alta",
+    "done": false
+  },
+  {
+    "id": "t10",
+    "userId": "u1",
+    "emailId": "e13",
+    "title": "Organizzare la call conoscitiva con Medica Italia",
+    "ownerId": "c4",
+    "dueDate": "2026-11-27",
+    "priority": "alta",
+    "done": false
+  },
+  {
+    "id": "t-ai-e1-1795699100449-0",
+    "emailId": "e1",
+    "done": false,
+    "title": "Verificare parte tecnica sugli SLA",
+    "ownerId": "c2",
+    "dueDate": "2026-11-28",
+    "priority": "alta"
+  },
+  {
+    "id": "t-ai-e1-1795699100449-1",
+    "emailId": "e1",
+    "done": false,
+    "title": "Inviare osservazioni sul contratto a Luca Ferri",
+    "ownerId": "c1",
+    "dueDate": "2026-11-28",
+    "priority": "alta"
+  },
+  {
+    "id": "t-ai-e-live-1795699185577-1795699207607-0",
+    "emailId": "e-live-1795699185577",
+    "done": false,
+    "title": "Controfirma Addendum SLA",
+    "ownerId": "c1",
+    "dueDate": "2026-11-26",
+    "priority": "alta"
+  }
 ]

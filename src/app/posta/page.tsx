@@ -10,18 +10,30 @@ import {
   Paperclip,
   Pencil,
   Plus,
+  Loader2,
   Radio,
   RefreshCw,
+  RotateCcw,
   Search,
   ShieldAlert,
+  ShieldCheck,
   Sparkles,
   Trash2,
-  UserPlus,
+  TriangleAlert,
   X,
 } from "lucide-react";
 import { PriorityBadge } from "@/components/PriorityBadge";
+import { EmailBody } from "@/components/EmailBody";
 import { useStandByMe } from "@/context/StandByMeContext";
 import { formatDateShort, formatTimeShort, resolveContact } from "@/lib/data";
+import {
+  SPAM_SECTION,
+  TRASH_RETENTION_DAYS,
+  TRASH_SECTION,
+  isInTrash,
+  trashExpiresAt,
+  userFolders,
+} from "@/lib/mailbox";
 import type { ReplyTone } from "@/types";
 
 export default function PostaPage() {
@@ -37,6 +49,16 @@ export default function PostaPage() {
     regenerateReply,
     postponeEmail,
     markNotSpam,
+    markAsSpam,
+    analyzingIds,
+    analyzeEmail,
+    acceptSuggestedTasks,
+    scanForSpam,
+    trashEmails,
+    moveToTrash,
+    restoreFromTrash,
+    deleteForever,
+    emptyTrash,
     moveEmailToFolder,
     simulateIncomingEmail,
     createFolder,
@@ -44,7 +66,6 @@ export default function PostaPage() {
     deleteFolder,
     confirmCalendarEvent,
     toggleTask,
-    addSuggestedContact,
   } = useStandByMe();
 
   const [activeFolder, setActiveFolder] = useState<string>("Tutte");
@@ -61,7 +82,12 @@ export default function PostaPage() {
   // Presentation live email simulation
   const [simIntervalSec, setSimIntervalSec] = useState<0 | 15 | 30>(0);
 
-  const folders = ["Tutte", ...settings.folders];
+  const customFolders = userFolders(settings.folders);
+  const folders = ["Tutte", ...customFolders];
+  const inboxEmails = useMemo(() => emails.filter((e) => !e.ai.isSpam), [emails]);
+  const spamEmails = useMemo(() => emails.filter((e) => e.ai.isSpam), [emails]);
+  const isSpamView = activeFolder === SPAM_SECTION;
+  const isTrashView = activeFolder === TRASH_SECTION;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -85,9 +111,13 @@ export default function PostaPage() {
   }, [simIntervalSec, simulateIncomingEmail]);
 
   const filteredEmails = useMemo(() => {
-    return emails.filter((e) => {
+    const pool = isTrashView ? trashEmails : isSpamView ? spamEmails : inboxEmails;
+    return pool.filter((e) => {
       const folderMatch =
-        activeFolder === "Tutte" || e.ai.folder === activeFolder;
+        isTrashView ||
+        isSpamView ||
+        activeFolder === "Tutte" ||
+        e.ai.folder === activeFolder;
       const q = searchQuery.toLowerCase().trim();
       const searchMatch =
         !q ||
@@ -96,15 +126,18 @@ export default function PostaPage() {
         e.body.toLowerCase().includes(q);
       return folderMatch && searchMatch;
     });
-  }, [emails, activeFolder, searchQuery]);
+  }, [inboxEmails, spamEmails, trashEmails, isSpamView, isTrashView, activeFolder, searchQuery]);
 
   const selectedEmail = useMemo(() => {
     return (
-      emails.find((e) => e.id === selectedEmailId) ??
+      filteredEmails.find((e) => e.id === selectedEmailId) ??
       filteredEmails[0] ??
       null
     );
-  }, [emails, selectedEmailId, filteredEmails]);
+  }, [selectedEmailId, filteredEmails]);
+
+  const selectedInTrash = selectedEmail ? isInTrash(selectedEmail) : false;
+  const selectedExpiry = selectedEmail ? trashExpiresAt(selectedEmail) : null;
 
   useEffect(() => {
     if (selectedEmail?.ai.suggestedReply) {
@@ -224,7 +257,7 @@ export default function PostaPage() {
           </div>
 
           <div className="mt-3 flex flex-wrap gap-2">
-            {settings.folders.map((folder) => (
+            {customFolders.map((folder) => (
               <div
                 key={folder}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-xs"
@@ -266,7 +299,7 @@ export default function PostaPage() {
                     >
                       <Pencil className="h-3 w-3" />
                     </button>
-                    {settings.folders.length > 1 && (
+                    {customFolders.length > 1 && (
                       <button
                         type="button"
                         onClick={() => {
@@ -309,8 +342,8 @@ export default function PostaPage() {
         {folders.map((folder) => {
           const count =
             folder === "Tutte"
-              ? emails.length
-              : emails.filter((e) => e.ai.folder === folder).length;
+              ? inboxEmails.length
+              : inboxEmails.filter((e) => e.ai.folder === folder).length;
           const active = activeFolder === folder;
 
           return (
@@ -335,7 +368,95 @@ export default function PostaPage() {
             </button>
           );
         })}
+
+        <span className="mx-1 w-px shrink-0 self-stretch bg-[#E2E8F0]" aria-hidden />
+
+        {[
+          { key: SPAM_SECTION, icon: ShieldAlert, count: spamEmails.length, tone: "red" },
+          { key: TRASH_SECTION, icon: Trash2, count: trashEmails.length, tone: "slate" },
+        ].map(({ key, icon: Icon, count, tone }) => {
+          const active = activeFolder === key;
+          return (
+            <button
+              key={key}
+              type="button"
+              onClick={() => setActiveFolder(key)}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition ${
+                active
+                  ? tone === "red"
+                    ? "bg-[#DC2626] text-white"
+                    : "bg-[#0F172A] text-white"
+                  : "border border-[#E2E8F0] bg-white text-[#64748B] hover:border-slate-300 hover:text-[#0F172A]"
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5" />
+              <span>{key}</span>
+              <span
+                className={`font-mono-tech rounded-full px-1.5 py-0.5 text-[10px] ${
+                  active ? "bg-white/20 text-white" : "bg-slate-100 text-[#0F172A]"
+                }`}
+              >
+                {count}
+              </span>
+            </button>
+          );
+        })}
       </div>
+
+      {isSpamView && (
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50/60 px-4 py-2.5">
+          <p className="flex items-center gap-2 text-xs text-[#0F172A]">
+            <ShieldAlert className="h-4 w-4 shrink-0 text-[#DC2626]" />
+            Email riconosciute come spam o phishing da domini bloccati, domini sosia e
+            richieste sospette. Non compaiono nel briefing.
+          </p>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={scanForSpam}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#0F172A] hover:bg-slate-50"
+            >
+              <ShieldCheck className="h-3.5 w-3.5 text-[#4F46E5]" />
+              Controlla posta in arrivo
+            </button>
+            <button
+              type="button"
+              disabled={spamEmails.length === 0}
+              onClick={() => moveToTrash(spamEmails.map((e) => e.id))}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] px-2.5 py-1.5 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-40"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              Sposta tutto nel cestino
+            </button>
+          </div>
+        </div>
+      )}
+
+      {isTrashView && (
+        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-white px-4 py-2.5">
+          <p className="flex items-center gap-2 text-xs text-[#64748B]">
+            <Trash2 className="h-4 w-4 shrink-0" />
+            Le email nel cestino vengono eliminate definitivamente dopo {TRASH_RETENTION_DAYS} giorni.
+          </p>
+          <button
+            type="button"
+            disabled={trashEmails.length === 0}
+            onClick={() => {
+              if (
+                window.confirm(
+                  `Eliminare definitivamente ${trashEmails.length} email? L'operazione non si può annullare.`
+                )
+              ) {
+                emptyTrash();
+              }
+            }}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] px-2.5 py-1.5 text-xs font-medium text-white hover:bg-red-700 disabled:opacity-40"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+            Svuota cestino
+          </button>
+        </div>
+      )}
 
       {/* Master-Detail */}
       <div className="grid grid-cols-1 gap-4 lg:min-h-0 lg:flex-1 lg:grid-cols-12">
@@ -343,7 +464,11 @@ export default function PostaPage() {
         <div className="max-h-[360px] space-y-2 overflow-y-auto pr-1 lg:col-span-5 lg:max-h-none">
           {filteredEmails.length === 0 ? (
             <div className="rounded-xl border border-[#E2E8F0] bg-white p-8 text-center text-sm text-[#64748B]">
-              Nessuna email trovata in questo raggruppamento.
+              {isTrashView
+                ? "Il cestino è vuoto."
+                : isSpamView
+                  ? "Nessuno spam: la posta è pulita."
+                  : "Nessuna email trovata in questo raggruppamento."}
             </div>
           ) : (
             filteredEmails.map((em) => {
@@ -387,6 +512,16 @@ export default function PostaPage() {
                     {em.status === "gestita" && (
                       <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#16A34A]" />
                     )}
+                    {em.ai.spamSuspected && !em.ai.isSpam && (
+                      <span className="shrink-0 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-800">
+                        Possibile spam
+                      </span>
+                    )}
+                    {isInTrash(em) && trashExpiresAt(em) && (
+                      <span className="font-mono-tech shrink-0 text-[10px] text-[#64748B]">
+                        fino al {formatDateShort(trashExpiresAt(em)!.toISOString())}
+                      </span>
+                    )}
                   </div>
                 </button>
               );
@@ -407,6 +542,7 @@ export default function PostaPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <PriorityBadge priority={selectedEmail.ai.priority} />
+                    {!selectedInTrash && !selectedEmail.ai.isSpam && (
                     <select
                       aria-label="Sposta in raggruppamento"
                       value={selectedEmail.ai.folder}
@@ -415,12 +551,13 @@ export default function PostaPage() {
                       }
                       className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-0.5 text-[11px] font-medium text-[#0F172A] focus:border-[#4F46E5] focus:outline-none"
                     >
-                      {settings.folders.map((f) => (
+                      {customFolders.map((f) => (
                         <option key={f} value={f}>
                           {f}
                         </option>
                       ))}
                     </select>
+                    )}
                     <span className="text-[11px] text-[#64748B]">
                       {formatDateShort(selectedEmail.date)} ·{" "}
                       {formatTimeShort(selectedEmail.date)}
@@ -438,56 +575,212 @@ export default function PostaPage() {
                   </p>
                 </div>
 
-                {selectedEmail.status === "da_gestire" &&
-                  !selectedEmail.ai.isSpam && (
+                {!selectedInTrash && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {selectedEmail.status === "da_gestire" && !selectedEmail.ai.isSpam && (
+                      <button
+                        type="button"
+                        onClick={() => postponeEmail(selectedEmail.id)}
+                        className="rounded-lg border border-[#E2E8F0] px-2.5 py-1 text-xs font-medium text-[#64748B] hover:bg-slate-50 hover:text-[#0F172A]"
+                      >
+                        Posticipa
+                      </button>
+                    )}
+                    {!selectedEmail.ai.isSpam && (
+                      <button
+                        type="button"
+                        onClick={() => analyzeEmail(selectedEmail.id)}
+                        disabled={analyzingIds.includes(selectedEmail.id)}
+                        title="Analizza con AI: priorità, task, scadenze e bozze"
+                        className="inline-flex items-center gap-1 rounded-lg bg-[#4F46E5] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#3730A3] disabled:opacity-60"
+                      >
+                        {analyzingIds.includes(selectedEmail.id) ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <Sparkles className="h-3.5 w-3.5" />
+                        )}
+                        {analyzingIds.includes(selectedEmail.id) ? "Analisi…" : "Analizza con AI"}
+                      </button>
+                    )}
+                    {!selectedEmail.ai.isSpam && (
+                      <button
+                        type="button"
+                        onClick={() => markAsSpam(selectedEmail.id)}
+                        title="Segnala come spam"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] px-2.5 py-1 text-xs font-medium text-[#64748B] hover:border-red-200 hover:bg-red-50 hover:text-[#DC2626]"
+                      >
+                        <ShieldAlert className="h-3.5 w-3.5" />
+                        Spam
+                      </button>
+                    )}
                     <button
                       type="button"
-                      onClick={() => postponeEmail(selectedEmail.id)}
-                      className="rounded-lg border border-[#E2E8F0] px-2.5 py-1 text-xs font-medium text-[#64748B] hover:bg-slate-50 hover:text-[#0F172A]"
+                      onClick={() => moveToTrash([selectedEmail.id])}
+                      title="Sposta nel cestino"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] px-2.5 py-1 text-xs font-medium text-[#64748B] hover:border-red-200 hover:bg-red-50 hover:text-[#DC2626]"
                     >
-                      Posticipa
+                      <Trash2 className="h-3.5 w-3.5" />
+                      Elimina
                     </button>
-                  )}
+                  </div>
+                )}
               </div>
 
+              {/* Cestino */}
+              {selectedInTrash && (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5">
+                  <span className="flex items-center gap-2 text-xs text-[#64748B]">
+                    <Trash2 className="h-4 w-4 shrink-0" />
+                    Nel cestino
+                    {selectedEmail.deletedAt &&
+                      ` dal ${formatDateShort(selectedEmail.deletedAt)}`}
+                    {selectedExpiry &&
+                      ` · eliminazione definitiva il ${formatDateShort(selectedExpiry.toISOString())}`}
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => restoreFromTrash([selectedEmail.id])}
+                      className="inline-flex items-center gap-1 rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-medium text-[#0F172A] hover:bg-slate-100"
+                    >
+                      <RotateCcw className="h-3 w-3" /> Ripristina
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (window.confirm("Eliminare definitivamente questa email?")) {
+                          deleteForever(selectedEmail.id);
+                        }
+                      }}
+                      className="inline-flex items-center gap-1 rounded-md bg-[#DC2626] px-2.5 py-1 text-xs font-medium text-white hover:bg-red-700"
+                    >
+                      <Trash2 className="h-3 w-3" /> Elimina definitivamente
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Possibile spam non spostato automaticamente */}
+              {!selectedInTrash && selectedEmail.ai.spamSuspected && !selectedEmail.ai.isSpam && (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5">
+                  <div className="flex items-center gap-2 text-xs text-amber-900">
+                    <TriangleAlert className="h-4 w-4 shrink-0" />
+                    <span>{selectedEmail.ai.flagReason ?? "Possibile spam"}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => markAsSpam(selectedEmail.id)}
+                      className="rounded-md bg-amber-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-amber-700"
+                    >
+                      Sposta in Spam
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => markNotSpam(selectedEmail.id)}
+                      className="rounded-md border border-amber-200 bg-white px-2.5 py-1 text-xs font-medium text-[#0F172A] hover:bg-amber-100"
+                    >
+                      Non è spam
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {/* Spam / New contact alerts */}
-              {selectedEmail.ai.isSpam && (
+              {!selectedInTrash && selectedEmail.ai.isSpam && (
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5">
                   <div className="flex items-center gap-2 text-xs text-[#DC2626]">
                     <ShieldAlert className="h-4 w-4 shrink-0" />
                     <span>{selectedEmail.ai.flagReason ?? "Segnalata come spam"}</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => markNotSpam(selectedEmail.id)}
-                    className="rounded-md border border-red-200 bg-white px-2.5 py-1 text-xs font-medium text-[#0F172A] hover:bg-red-100"
-                  >
-                    Non è spam
-                  </button>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => markNotSpam(selectedEmail.id)}
+                      className="rounded-md border border-red-200 bg-white px-2.5 py-1 text-xs font-medium text-[#0F172A] hover:bg-red-100"
+                    >
+                      Non è spam
+                    </button>
+                  </div>
                 </div>
               )}
 
-              {selectedEmail.ai.suggestedContact && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-indigo-200 bg-indigo-50/70 px-3.5 py-2.5">
-                  <span className="text-xs text-[#0F172A]">
-                    Nuovo contatto:{" "}
-                    <strong>{selectedEmail.ai.suggestedContact.name}</strong> (
-                    {selectedEmail.ai.suggestedContact.company})
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => addSuggestedContact(selectedEmail.id)}
-                    className="inline-flex items-center gap-1 rounded-md bg-[#4F46E5] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#3730A3]"
-                  >
-                    <UserPlus className="h-3 w-3" /> Salva
-                  </button>
+              {/* Analisi AI: perché questa priorità */}
+              {!selectedInTrash && !selectedEmail.ai.isSpam && (
+                <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F172A]">
+                      <Sparkles className="h-3.5 w-3.5 text-[#14B8A6]" />
+                      Priorità {selectedEmail.ai.priority}
+                      {selectedEmail.ai.priorityScore !== undefined &&
+                        ` · ${selectedEmail.ai.priorityScore}/100`}
+                    </span>
+                    <span className="text-[11px] text-[#64748B]">
+                      {selectedEmail.ai.analyzedAt
+                        ? `${selectedEmail.ai.analysisSource === "llm" ? `AI${selectedEmail.ai.analysisProvider ? ` (${selectedEmail.ai.analysisProvider})` : ""}` : "Regole"}`
+                        : "Dati demo · premi “Analizza con AI”"}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs text-[#0F172A]">{selectedEmail.ai.summary}</p>
+                  {selectedEmail.ai.priorityFactors && selectedEmail.ai.priorityFactors.length > 0 ? (
+                    <ul className="mt-2 flex flex-wrap gap-1.5">
+                      {selectedEmail.ai.priorityFactors.map((f) => (
+                        <li
+                          key={f.factor}
+                          className="rounded-full border border-[#E2E8F0] bg-white px-2 py-0.5 text-[11px] text-[#64748B]"
+                        >
+                          {f.factor} <span className="font-mono-tech text-[#0F172A]">+{f.points}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-1 text-[11px] text-[#64748B]">{selectedEmail.ai.priorityReason}</p>
+                  )}
+                  {selectedEmail.ai.deadlines.length > 0 && (
+                    <p className="mt-2 text-[11px] text-amber-800">
+                      Scadenze:{" "}
+                      {selectedEmail.ai.deadlines
+                        .map((d) => `${formatDateShort(d.date)} – ${d.description}`)
+                        .join(" · ")}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {/* Task proposti dall'AI, da confermare */}
+              {!selectedInTrash && (selectedEmail.ai.suggestedTasks?.length ?? 0) > 0 && (
+                <div className="rounded-lg border border-dashed border-[#14B8A6] bg-teal-50/50 p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[#0F172A]">
+                      Task proposti dall&apos;AI ({selectedEmail.ai.suggestedTasks!.length})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => acceptSuggestedTasks(selectedEmail.id)}
+                      className="rounded-md bg-[#14B8A6] px-2.5 py-1 text-xs font-medium text-white hover:bg-teal-600"
+                    >
+                      Crea task
+                    </button>
+                  </div>
+                  <ul className="mt-2 space-y-1">
+                    {selectedEmail.ai.suggestedTasks!.map((t) => (
+                      <li key={t.title} className="flex justify-between gap-2 text-xs">
+                        <span className="text-[#0F172A]">{t.title}</span>
+                        <span className="shrink-0 text-[11px] text-[#64748B]">
+                          {contacts.find((c) => c.id === t.ownerId)?.name ?? t.ownerId} ·{" "}
+                          {formatDateShort(t.dueDate)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="mt-1.5 text-[11px] text-[#64748B]">
+                    Non creati in automatico: creazione automatica disattivata nelle impostazioni o analisi poco sicura.
+                  </p>
                 </div>
               )}
 
               {/* Body */}
-              <div className="whitespace-pre-line text-sm leading-relaxed text-[#0F172A]">
-                {selectedEmail.body}
-              </div>
+              <EmailBody body={selectedEmail.body} />
 
               {/* Attachments */}
               {selectedEmail.attachments.length > 0 && (
@@ -535,6 +828,7 @@ export default function PostaPage() {
                         </span>
                       </span>
                       <span className="font-mono-tech text-[#64748B]">
+                        {contacts.find((c) => c.id === t.ownerId)?.name.split(" ")[0] ?? ""}{" "}
                         {formatDateShort(t.dueDate)}
                       </span>
                     </label>
@@ -567,7 +861,8 @@ export default function PostaPage() {
 
               {/* AI Reply Draft */}
               {selectedEmail.ai.suggestedReply !== null &&
-                !selectedEmail.ai.isSpam && (
+                !selectedEmail.ai.isSpam &&
+                !selectedInTrash && (
                   <div className="rounded-xl border border-indigo-200 bg-indigo-50/30 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F172A]">

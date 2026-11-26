@@ -1,7 +1,9 @@
-import contactsJson from "@/data/contacts.json";
-import emailsJson from "@/data/emails.json";
-import settingsJson from "@/data/settings.json";
-import tasksJson from "@/data/tasks.json";
+// Solo dati iniziali (mai scritti a runtime): importare i file del database
+// farebbe ricaricare l'app in sviluppo a ogni salvataggio.
+import contactsJson from "@/data/seed/contacts.json";
+import emailsJson from "@/data/seed/emails.json";
+import settingsJson from "@/data/seed/settings.json";
+import tasksJson from "@/data/seed/tasks.json";
 import type {
   CalendarEvent,
   Contact,

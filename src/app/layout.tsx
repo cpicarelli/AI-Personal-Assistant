@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 import { StandByMeProvider } from "@/context/StandByMeContext";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
 
 export const metadata: Metadata = {
-  title: "Stand By Me · CODE PLAY — AI Personal Assistant",
+  title: "Mailgic · CODE PLAY — AI Personal Assistant",
   description:
     "AI Personal Assistant per manager dedicato alla gestione intelligente delle email, task, scadenze e autonomia trasparente.",
 };
@@ -15,8 +16,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="it">
+    <html lang="it" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

@@ -8,6 +8,7 @@ import {
   Sliders,
   Users,
 } from "lucide-react";
+import { ModelSelector } from "@/components/ModelSelector";
 import { useStandByMe } from "@/context/StandByMeContext";
 import type { AutonomySettings } from "@/types";
 
@@ -42,9 +43,10 @@ const AUTONOMY_ROWS: {
     description: "Se disattivato, gli inviti restano in stato bozza.",
   },
   {
-    key: "autoAddContact",
-    label: "Salva nuovi contatti in rubrica",
-    description: "Aggiunge automaticamente i nuovi mittenti verificati.",
+    key: "autoSendReminders",
+    label: "Solleciti automatici",
+    description:
+      "Invia da solo un sollecito agli owner di task e scadenze superate (al massimo uno ogni 24 ore).",
   },
 ];
 
@@ -59,7 +61,6 @@ export default function ImpostazioniPage() {
   } = useStandByMe();
 
   const { autonomy, privacy, googleCalendar } = settings;
-  const thresholdPct = Math.round(autonomy.minConfidenceForAutoAction * 100);
 
   const toggleAutonomyKey = (
     key: keyof Omit<AutonomySettings, "minConfidenceForAutoAction">
@@ -123,35 +124,10 @@ export default function ImpostazioniPage() {
             );
           })}
         </div>
-
-        <div className="mt-4 border-t border-[#E2E8F0] pt-4">
-          <div className="flex items-center justify-between">
-            <label
-              htmlFor="confidence-slider"
-              className="text-sm font-medium text-[#0F172A]"
-            >
-              Soglia minima di confidenza
-            </label>
-            <span className="font-mono-tech rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-[#4F46E5]">
-              {thresholdPct}%
-            </span>
-          </div>
-          <input
-            id="confidence-slider"
-            type="range"
-            min={50}
-            max={99}
-            value={thresholdPct}
-            onChange={(e) =>
-              updateAutonomy({
-                ...autonomy,
-                minConfidenceForAutoAction: Number(e.target.value) / 100,
-              })
-            }
-            className="mt-2.5 w-full accent-[#4F46E5]"
-          />
-        </div>
       </section>
+
+      {/* Modello AI */}
+      <ModelSelector />
 
       {/* 2. Contatti VIP */}
       <section className="rounded-xl border border-[#E2E8F0] bg-white p-5">

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -9,12 +9,14 @@ import {
   Calendar,
   Check,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Crown,
+  Hourglass,
+  Loader2,
   Mail,
   Newspaper,
   Send,
-  Sparkles,
 } from "lucide-react";
 import { PriorityBadge } from "@/components/PriorityBadge";
 import { useStandByMe } from "@/context/StandByMeContext";
@@ -35,7 +37,10 @@ export default function DailyBriefingPage() {
     settings,
     approveReply,
     postponeEmail,
-    sendSollecito,
+    followUps,
+    sentReminders,
+    sendingReminderIds,
+    sendReminder,
     confirmCalendarEvent,
     toggleTask,
     setSelectedEmailId,
@@ -69,9 +74,46 @@ export default function DailyBriefingPage() {
     )
     .sort((a, b) => a.date.localeCompare(b.date));
 
-  const dueSoonCount = allDeadlines.filter((d) => d.date <= "2026-11-28").length;
+  const dueSoonCount = followUps.filter((f) => f.kind !== "reply_missing").length;
+  void allDeadlines;
   const draftMeetings = calendarEvents.filter((ev) => ev.status === "draft");
   const newsletters = emails.filter((e) => e.ai.isNewsletter);
+
+  // Card laterali collassabili (stato ricordato nel browser)
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("sbm-briefing-collapsed");
+      if (saved) setCollapsed(JSON.parse(saved));
+    } catch {
+      // ignora
+    }
+  }, []);
+  const toggleCard = (key: string) =>
+    setCollapsed((prev) => {
+      const next = { ...prev, [key]: !prev[key] };
+      try {
+        localStorage.setItem("sbm-briefing-collapsed", JSON.stringify(next));
+      } catch {
+        // ignora
+      }
+      return next;
+    });
+  const cardToggle = (key: string, title: React.ReactNode) => (
+    <button
+      type="button"
+      onClick={() => toggleCard(key)}
+      aria-expanded={!collapsed[key]}
+      className="flex min-w-0 items-center gap-1.5 text-left text-sm font-semibold text-[#0F172A] hover:text-[#4F46E5]"
+    >
+      <ChevronDown
+        className={`h-4 w-4 shrink-0 text-[#64748B] transition-transform duration-200 ${
+          collapsed[key] ? "-rotate-90" : ""
+        }`}
+      />
+      {title}
+    </button>
+  );
 
   const openEmailInPosta = (emailId: string) => {
     setSelectedEmailId(emailId);
@@ -90,19 +132,6 @@ export default function DailyBriefingPage() {
             {formatItalianDate(today)}
           </p>
         </div>
-
-        <Link
-          href="/impostazioni"
-          className="inline-flex items-center gap-2 self-start rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#64748B] transition hover:border-[#4F46E5] hover:text-[#0F172A] sm:self-auto"
-        >
-          <Sparkles className="h-3.5 w-3.5 text-[#14B8A6]" />
-          <span>
-            Soglia autonomia:{" "}
-            <strong className="font-mono-tech text-[#0F172A]">
-              {Math.round(settings.autonomy.minConfidenceForAutoAction * 100)}%
-            </strong>
-          </span>
-        </Link>
       </header>
 
       {/* 4 Interactive KPI Cards */}
@@ -136,7 +165,7 @@ export default function DailyBriefingPage() {
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#64748B]">
-              Scadenze vicine
+              Scadenze da seguire
             </span>
             <Clock className="h-4 w-4 text-[#EA580C]" strokeWidth={1.75} />
           </div>
@@ -295,12 +324,107 @@ export default function DailyBriefingPage() {
 
         {/* Right Column: Deadlines/Tasks + Meetings/Digest with internal scroll */}
         <div className="flex flex-col gap-4 lg:col-span-5 lg:min-h-0">
-          {/* Deadlines & Tasks */}
-          <section className="flex flex-1 flex-col rounded-xl border border-[#E2E8F0] bg-white lg:min-h-0">
-            <div className="flex shrink-0 items-center justify-between border-b border-[#E2E8F0] px-4 py-3">
-              <h2 className="text-sm font-semibold text-[#0F172A]">
-                Scadenze e Task aperti ({openTasks.length})
+          {/* Solleciti e risposte mancanti */}
+          <section className={`flex flex-col rounded-xl border border-[#E2E8F0] bg-white lg:min-h-0 ${collapsed.followups ? "lg:flex-none" : "lg:max-h-[45%]"}`}>
+            <div className={`flex shrink-0 items-center justify-between px-4 py-3 ${collapsed.followups ? "" : "border-b border-[#E2E8F0]"}`}>
+              <h2>
+                {cardToggle(
+                  "followups",
+                  <>
+                    <Hourglass className="h-4 w-4 text-[#EA580C]" />
+                    Solleciti e risposte mancanti ({followUps.length})
+                  </>
+                )}
               </h2>
+              <Link
+                href="/impostazioni"
+                className="text-[11px] font-medium text-[#64748B] hover:text-[#4F46E5]"
+              >
+                {settings.autonomy.autoSendReminders ? "Automatici: attivi" : "Automatici: disattivi"}
+              </Link>
+            </div>
+            <div className={`max-h-[260px] divide-y divide-[#E2E8F0] overflow-y-auto px-4 lg:max-h-none ${collapsed.followups ? "hidden" : ""}`}>
+              {followUps.length === 0 ? (
+                <p className="py-4 text-center text-xs text-[#64748B]">
+                  Nessuna scadenza superata e nessuna risposta in sospeso.
+                </p>
+              ) : (
+                followUps.map((f) => {
+                  const sent = sentReminders[f.id];
+                  const sending = sendingReminderIds.includes(f.id);
+                  const isReply = f.kind === "reply_missing";
+                  return (
+                    <div key={f.id} className="py-2.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => f.emailId && openEmailInPosta(f.emailId)}
+                          className="min-w-0 text-left"
+                        >
+                          <p className="flex items-center gap-1.5 text-xs font-medium text-[#0F172A] hover:text-[#4F46E5]">
+                            <span
+                              className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                                f.severity === "critical" ? "bg-[#DC2626]" : "bg-amber-500"
+                              }`}
+                            />
+                            <span className="truncate">
+                              {isReply ? "Risposta mancante: " : ""}
+                              {f.title}
+                            </span>
+                          </p>
+                          <p
+                            className={`mt-0.5 text-[11px] ${
+                              f.severity === "critical" ? "text-[#DC2626]" : "text-[#64748B]"
+                            }`}
+                          >
+                            {f.detail}
+                          </p>
+                          {f.reminderCount > 0 && f.lastReminderAt && (
+                            <p className="mt-0.5 text-[10px] text-[#64748B]">
+                              Sollecitato {f.reminderCount}× · ultimo {formatDateShort(f.lastReminderAt)}{" "}
+                              {formatTimeShort(f.lastReminderAt)}
+                            </p>
+                          )}
+                        </button>
+                        {isReply ? (
+                          <button
+                            type="button"
+                            onClick={() => f.emailId && openEmailInPosta(f.emailId)}
+                            className="inline-flex shrink-0 items-center gap-1 rounded-md bg-[#4F46E5] px-2 py-1 text-[11px] font-medium text-white hover:bg-[#3730A3]"
+                          >
+                            <Mail className="h-3 w-3" /> Rispondi
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={sending}
+                            onClick={() => sendReminder(f.id)}
+                            className="inline-flex shrink-0 items-center gap-1 rounded-md border border-red-200 bg-red-50 px-2 py-1 text-[11px] font-medium text-[#DC2626] hover:bg-red-100 disabled:opacity-60"
+                          >
+                            {sending ? <Loader2 className="h-3 w-3 animate-spin" /> : <Send className="h-3 w-3" />}
+                            Sollecita {f.recipientName.split(" ")[0]}
+                          </button>
+                        )}
+                      </div>
+                      {sent && (
+                        <div className="mt-2 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] p-2 text-[11px] text-[#0F172A]">
+                          <p className="whitespace-pre-line">{sent.message}</p>
+                          <p className="mt-1 text-[10px] text-[#64748B]">
+                            Inviato (simulato) a {f.recipientName} · {sent.source}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </section>
+
+          {/* Deadlines & Tasks */}
+          <section className={`flex flex-col rounded-xl border border-[#E2E8F0] bg-white lg:min-h-0 ${collapsed.tasks ? "lg:flex-none" : "flex-1"}`}>
+            <div className={`flex shrink-0 items-center justify-between px-4 py-3 ${collapsed.tasks ? "" : "border-b border-[#E2E8F0]"}`}>
+              <h2>{cardToggle("tasks", <>Scadenze e Task aperti ({openTasks.length})</>)}</h2>
               <Link
                 href="/task"
                 className="inline-flex items-center gap-1 text-xs font-medium text-[#4F46E5] hover:underline"
@@ -309,47 +433,7 @@ export default function DailyBriefingPage() {
               </Link>
             </div>
 
-            <div className="max-h-[220px] flex-1 divide-y divide-[#E2E8F0] overflow-y-auto px-4 lg:max-h-none">
-              {allDeadlines.slice(0, 3).map((d, idx) => {
-                const isOverdue = d.date < today;
-                return (
-                  <div
-                    key={`${d.emailId}-${idx}`}
-                    className="flex items-center justify-between gap-2 py-2.5"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => openEmailInPosta(d.emailId)}
-                      className="min-w-0 text-left"
-                    >
-                      <p className="truncate text-xs font-medium text-[#0F172A] hover:text-[#4F46E5]">
-                        {d.description}
-                      </p>
-                      <p className="text-[11px] text-[#64748B]">
-                        {d.sender} ·{" "}
-                        <span
-                          className={`font-mono-tech font-semibold ${
-                            isOverdue ? "text-[#DC2626]" : "text-[#0F172A]"
-                          }`}
-                        >
-                          {formatDateShort(d.date)}
-                          {isOverdue ? " (Scaduta)" : ""}
-                        </span>
-                      </p>
-                    </button>
-                    {isOverdue && (
-                      <button
-                        type="button"
-                        onClick={() => sendSollecito(d.emailId, d.description)}
-                        className="inline-flex shrink-0 items-center gap-1 rounded-md border border-red-200 bg-red-50 px-2 py-1 text-[11px] font-medium text-[#DC2626] hover:bg-red-100"
-                      >
-                        <Send className="h-3 w-3" /> Sollecita
-                      </button>
-                    )}
-                  </div>
-                );
-              })}
-
+            <div className={`max-h-[220px] flex-1 divide-y divide-[#E2E8F0] overflow-y-auto px-4 lg:max-h-none ${collapsed.tasks ? "hidden" : ""}`}>
               {openTasks.map((task) => (
                 <div
                   key={task.id}
@@ -375,11 +459,9 @@ export default function DailyBriefingPage() {
           </section>
 
           {/* Draft Meetings & Newsletter */}
-          <section className="flex flex-1 flex-col rounded-xl border border-[#E2E8F0] bg-white lg:min-h-0">
-            <div className="flex shrink-0 items-center justify-between border-b border-[#E2E8F0] px-4 py-3">
-              <h2 className="text-sm font-semibold text-[#0F172A]">
-                Meeting da confermare ({draftMeetings.length})
-              </h2>
+          <section className={`flex flex-col rounded-xl border border-[#E2E8F0] bg-white lg:min-h-0 ${collapsed.meetings ? "lg:flex-none" : "flex-1"}`}>
+            <div className={`flex shrink-0 items-center justify-between px-4 py-3 ${collapsed.meetings ? "" : "border-b border-[#E2E8F0]"}`}>
+              <h2>{cardToggle("meetings", <>Meeting da confermare ({draftMeetings.length})</>)}</h2>
               <Link
                 href="/calendario"
                 className="inline-flex items-center gap-1 text-xs font-medium text-[#4F46E5] hover:underline"
@@ -388,7 +470,7 @@ export default function DailyBriefingPage() {
               </Link>
             </div>
 
-            <div className="max-h-[200px] flex-1 space-y-2 overflow-y-auto p-3.5 lg:max-h-none">
+            <div className={`max-h-[200px] flex-1 space-y-2 overflow-y-auto p-3.5 lg:max-h-none ${collapsed.meetings ? "hidden" : ""}`}>
               {draftMeetings.length === 0 ? (
                 <p className="py-3 text-center text-xs text-[#64748B]">
                   Nessuna bozza meeting in attesa.

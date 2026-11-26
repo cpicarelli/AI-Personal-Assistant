@@ -59,19 +59,20 @@ export async function POST(req: NextRequest) {
       : "";
 
     const llmResult = await generateStructuredJson(
-      `Sei Stand By Me, l'assistente AI personale di Marco Bianchi (CODE PLAY). Rispondi in italiano chiaro e conciso usando SOLO i dati forniti. Restituisci JSON {"reply": string, "citedEmailIds": string[], "citedTaskIds": string[]}.
+      `Sei Mailgic, l'assistente AI personale di Marco Bianchi (CODE PLAY). Rispondi in italiano chiaro e conciso usando SOLO i dati forniti. Restituisci JSON {"reply": string, "citedEmailIds": string[], "citedTaskIds": string[]}.
 Oggi: ${settings.demoToday}
 ${screenInfo}
 Email: ${JSON.stringify(contextSummary)}
 Task: ${JSON.stringify(tasks)}
 Domanda utente: ${parsed.data.message}`,
-      llmChatOutputSchema
+      llmChatOutputSchema,
+      settings?.ai ?? null
     );
 
     if (llmResult) {
       return NextResponse.json({
         source: "llm",
-        provider: llmResult.provider,
+        provider: `${llmResult.provider} · ${llmResult.model}`,
         ...llmResult.data,
       });
     }

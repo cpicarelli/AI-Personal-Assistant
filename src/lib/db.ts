@@ -7,9 +7,15 @@ import type {
   Settings,
   Task,
 } from "@/types";
+import { isTrashExpired } from "@/lib/mailbox";
 
-const DATA_DIR = path.join(process.cwd(), "src", "data");
-const SEED_DIR = path.join(DATA_DIR, "seed");
+/**
+ * Dati di runtime FUORI da src/: se il server scrivesse in src/, in sviluppo Next.js
+ * vedrebbe i file cambiare e ricaricherebbe l'app a ogni modifica (perdendo lo stato).
+ * Al primo avvio ogni file viene copiato dai dati iniziali (src/data/seed).
+ */
+const DATA_DIR = path.join(process.cwd(), ".data");
+const SEED_DIR = path.join(process.cwd(), "src", "data", "seed");
 
 export type DbFileName =
   | "emails.json"
@@ -60,9 +66,17 @@ export interface FullDbState {
   calendarEvents: CalendarEvent[];
 }
 
+/** Elimina definitivamente le email rimaste nel cestino oltre il periodo di conservazione. */
+export async function purgeExpiredTrash(): Promise<Email[]> {
+  const emails = await readJsonFile<Email[]>("emails.json");
+  const kept = emails.filter((e) => !isTrashExpired(e));
+  if (kept.length !== emails.length) await writeJsonFile("emails.json", kept);
+  return kept;
+}
+
 export async function readFullState(): Promise<FullDbState> {
   const [emails, contacts, tasks, settings, calendarEvents] = await Promise.all([
-    readJsonFile<Email[]>("emails.json"),
+    purgeExpiredTrash(),
     readJsonFile<Contact[]>("contacts.json"),
     readJsonFile<Task[]>("tasks.json"),
     readJsonFile<Settings>("settings.json"),

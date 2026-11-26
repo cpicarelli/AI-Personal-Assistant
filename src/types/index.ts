@@ -28,13 +28,6 @@ export interface CalendarEventDraft {
   durationMinutes: number;
 }
 
-export interface SuggestedContact {
-  name: string;
-  email: string;
-  company: string;
-  type: ContactType;
-}
-
 export type EmailCategory =
   | "cliente"
   | "fornitore"
@@ -49,15 +42,43 @@ export type EmailStatus =
   | "da_gestire"
   | "gestita"
   | "archiviata"
-  | "posticipata";
+  | "posticipata"
+  | "eliminata";
+
+export interface PriorityFactor {
+  factor: string;
+  points: number;
+}
+
+/** Task estratto dall'AI ma non creato (autonomia disattivata o confidenza bassa). */
+export interface SuggestedTask {
+  title: string;
+  ownerId: string;
+  dueDate: string;
+  priority: EmailPriority;
+}
+
+export type SenderClass =
+  | "vip"
+  | "nuovo_contatto"
+  | "standard"
+  | "fornitore"
+  | "interno"
+  | "sconosciuto";
 
 export interface EmailAI {
   category: EmailCategory;
   folder: string;
   isSpam: boolean;
+  /** Possibile spam non spostato (autonomia disattivata o confidenza sotto soglia). */
+  spamSuspected?: boolean;
+  /** Raggruppamento in cui ripristinare l'email se si segnala "Non è spam". */
+  folderBeforeSpam?: string;
   isNewsletter: boolean;
   priority: EmailPriority;
   priorityReason: string;
+  priorityScore?: number;
+  priorityFactors?: PriorityFactor[];
   flagReason: string | null;
   summary: string;
   deadlines: EmailDeadline[];
@@ -65,8 +86,11 @@ export interface EmailAI {
   suggestedReply: string | null;
   calendarEvent: CalendarEventDraft | null;
   attachmentSummary: string | null;
-  suggestedContact: SuggestedContact | null;
   confidence: number;
+  suggestedTasks?: SuggestedTask[];
+  analysisSource?: "llm" | "rules";
+  analysisProvider?: string;
+  analyzedAt?: string;
 }
 
 export interface Email {
@@ -80,6 +104,11 @@ export interface Email {
   attachments: EmailAttachment[];
   ai: EmailAI;
   status: EmailStatus;
+  lastReminderAt?: string;
+  reminderCount?: number;
+  /** Valorizzati quando l'email è nel cestino. */
+  deletedAt?: string;
+  statusBeforeDelete?: EmailStatus;
 }
 
 export interface Task {
@@ -90,6 +119,8 @@ export interface Task {
   dueDate: string;
   priority: EmailPriority;
   done: boolean;
+  lastReminderAt?: string;
+  reminderCount?: number;
 }
 
 export interface AutonomySettings {
@@ -98,7 +129,8 @@ export interface AutonomySettings {
   autoCreateTasks: boolean;
   autoSendReply: boolean;
   autoAddCalendar: boolean;
-  autoAddContact: boolean;
+  /** Invia da solo i solleciti per task/scadenze superate (max 1 ogni 24h per elemento). */
+  autoSendReminders?: boolean;
   minConfidenceForAutoAction: number;
 }
 
@@ -116,10 +148,19 @@ export interface Settings {
   priority: {
     vipTiers: string[];
     urgentKeywords: string[];
+    senderPoints?: Record<SenderClass, number>;
+    deadlinePoints?: { scaduta_o_oggi: number; entro_2_giorni: number; entro_7_giorni: number };
+    urgentKeywordPoints?: number;
+    actionRequestedPoints?: number;
+    aiMaxPoints?: number;
+    thresholds?: { alta: number; media: number };
   };
   filters: {
     trustedDomains: string[];
     blockedDomains: string[];
+    /** Parole chiave aggiuntive per il filtro spam/phishing (oltre a quelle predefinite). */
+    spamKeywords?: string[];
+    phishingKeywords?: string[];
   };
   privacy: {
     maskPersonalData: boolean;
@@ -128,6 +169,12 @@ export interface Settings {
     sendAttachmentsToAI: boolean;
   };
   googleCalendar?: GoogleCalendarIntegration;
+  /** Modello AI scelto in Impostazioni; null/assente = predefiniti da .env.local. */
+  ai?: { provider: "gemini" | "groq"; model: string } | null;
+  followUps?: {
+    /** Ore massime di attesa di una risposta per priorità. */
+    replyHours?: Partial<Record<EmailPriority, number>>;
+  };
 }
 
 export interface CalendarEvent {

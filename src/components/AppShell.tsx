@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Play, RotateCcw, Settings, Sparkles } from "lucide-react";
 import { AiSidePanel } from "@/components/AiSidePanel";
 import { Sidebar } from "@/components/Sidebar";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { ToastContainer } from "@/components/ToastContainer";
 import { useStandByMe } from "@/context/StandByMeContext";
 
@@ -23,10 +24,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Play className="h-3.5 w-3.5 fill-current" />
             </div>
             <span className="text-sm font-semibold text-[#0F172A]">
-              Stand By Me
+              Mailgic
             </span>
           </Link>
           <div className="flex items-center gap-2">
+            <ThemeToggle variant="compact" />
             <button
               type="button"
               onClick={resetDemo}

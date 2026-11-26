@@ -443,7 +443,7 @@
         { "factor": "Richiesta di azione", "points": 10 },
         { "factor": "Valutazione AI: potenziale cliente segnalato da un cliente VIP", "points": 20 }
       ],
-      "flagReason": "Mittente non in rubrica, ma dominio aziendale credibile e richiesta specifica",
+      "flagReason": "Mittente sconosciuto, ma dominio aziendale credibile e richiesta specifica",
       "summary": "Medica Italia, segnalata da Acme Bank, chiede una call conoscitiva per un progetto di digitalizzazione del portale pazienti.",
       "deadlines": [],
       "taskIds": ["t10"],

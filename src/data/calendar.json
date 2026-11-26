@@ -39,19 +39,6 @@
     "location": "Sala Riunioni B"
   },
   {
-    "id": "cal-draft-e1",
-    "emailId": "e1",
-    "title": "Call rinnovo contratto Acme Bank",
-    "start": "2026-11-30T10:00:00",
-    "durationMinutes": 30,
-    "participants": [
-      "Marco Bianchi",
-      "Luca Ferri"
-    ],
-    "status": "draft",
-    "location": "Da confermare"
-  },
-  {
     "id": "cal-draft-e4",
     "emailId": "e4",
     "title": "Stato avanzamento RetailPlus",
@@ -73,6 +60,19 @@
     "participants": [
       "Marco Bianchi",
       "Paolo Greco"
+    ],
+    "status": "draft",
+    "location": "Da confermare"
+  },
+  {
+    "id": "cal-ai-e1-1795699100449",
+    "emailId": "e1",
+    "title": "Call chiusura contratto - Acme Bank",
+    "start": "2026-11-30T10:00:00",
+    "durationMinutes": 30,
+    "participants": [
+      "Marco Bianchi",
+      "Luca Ferri"
     ],
     "status": "confirmed",
     "location": "Da confermare"

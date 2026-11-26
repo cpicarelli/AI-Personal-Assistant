@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { readJsonFile, writeJsonFile } from "@/lib/db";
+import { isValidSelection } from "@/lib/llm";
+import { userFolders } from "@/lib/mailbox";
 import type { Settings } from "@/types";
 
 export async function GET() {
@@ -23,7 +25,14 @@ export async function PUT(req: NextRequest) {
       googleCalendar: partial.googleCalendar
         ? { ...current.googleCalendar, ...partial.googleCalendar }
         : current.googleCalendar,
-      folders: Array.isArray(partial.folders) ? partial.folders : current.folders,
+      ai:
+        partial.ai === undefined
+          ? current.ai ?? null
+          : isValidSelection(partial.ai)
+            ? { provider: partial.ai.provider, model: partial.ai.model }
+            : null,
+      // Spam e Cestino sono sezioni di sistema, non raggruppamenti.
+      folders: userFolders(Array.isArray(partial.folders) ? partial.folders : current.folders),
     };
     await writeJsonFile("settings.json", updated);
     return NextResponse.json({ settings: updated });
